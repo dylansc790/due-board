@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-D9QlffJf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQ2IWDpx.css">
+  <script type="module" crossorigin src="./assets/index-B-8L2K1l.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DI6DRu_X.css">
 </head>
 <body>
 <div class="wrap">
@@ -109,6 +109,25 @@
         <div class="stat-row"><span>Overdue</span><span class="stat-num" id="statOverdue">0</span></div>
         <div class="stat-row"><span>Upcoming</span><span class="stat-num" id="statUpcoming">0</span></div>
         <div class="stat-row"><span>Completed</span><span class="stat-num" id="statDone">0</span></div>
+      </section>
+
+      <section class="panel" aria-label="Your data">
+        <h2>Your data</h2>
+        <button type="button" class="data-btn" id="backupBtn">💾 Save a backup file</button>
+        <button type="button" class="data-btn" id="restoreBtn">📂 Restore from a backup</button>
+        <input type="file" id="backupInput" accept=".json,application/json" hidden>
+        <button type="button" class="data-btn" id="exportIcsBtn">📅 Export to a calendar (.ics)</button>
+        <p class="import-status" id="dataStatus"></p>
+        <details class="import-help">
+          <summary>How do I use the calendar file?</summary>
+          <ol>
+            <li><strong>iPhone:</strong> open the downloaded file and choose Add All.</li>
+            <li><strong>Google Calendar:</strong> Settings, then Import &amp; export, then choose the file.</li>
+            <li><strong>Apple Calendar on a Mac:</strong> File, then Import.</li>
+          </ol>
+          <p>It adds one event at each unfinished assignment's due time. Assignments you have marked done are left out.</p>
+        </details>
+        <p class="data-note">Your board is kept only in this browser. A backup file saves it to your device, and restoring it on another device (like your phone) brings the same board there. Files are made on this device; nothing is uploaded.</p>
       </section>
     </div>
 
