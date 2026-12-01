@@ -7,11 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CErdPyAc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BItcvCvj.css">
+  <script type="module" crossorigin src="./assets/index-wWTQSJNX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-N3CBdykK.css">
 </head>
 <body>
 <div class="wrap">
+
+  <div id="timerBar" class="timer-bar" role="status" hidden>
+    <span class="timer-label">▶ Working on <strong id="timerTitle"></strong></span>
+    <span class="timer-clock" id="timerClock" aria-label="Time so far"></span>
+    <button type="button" id="timerStop" class="timer-stop">Stop and log</button>
+    <button type="button" id="timerDiscard" class="chip">Discard</button>
+  </div>
 
   <header class="top">
     <div class="title-block">
@@ -163,10 +170,28 @@
   <p id="detailDue" class="detail-due"></p>
   <p id="detailStatus" class="detail-status"></p>
   <p id="detailEstimate" class="detail-status"></p>
+  <p id="detailSpent" class="detail-status"></p>
   <div class="detail-actions">
     <button type="button" id="detailEdit" class="detail-edit">Edit</button>
+    <button type="button" id="detailLog" class="chip">Log time</button>
+    <button type="button" id="detailTimer" class="chip">▶ Start timer</button>
     <button type="button" id="detailClose" class="chip">Close</button>
   </div>
+</dialog>
+<dialog id="logDialog" class="detail" aria-labelledby="logTitle">
+  <h3 id="logTitle"></h3>
+  <p id="logInfo" class="detail-status"></p>
+  <p id="logNote" class="detail-status" hidden></p>
+  <div id="logQuick" class="log-quick" role="group" aria-label="Quick choices"></div>
+  <form id="logForm" class="log-custom" novalidate>
+    <label for="logMinutes">Or type the minutes</label>
+    <div class="log-custom-row">
+      <input type="number" id="logMinutes" min="1" max="1440" inputmode="numeric" autocomplete="off">
+      <button type="submit" class="detail-edit">Log</button>
+    </div>
+  </form>
+  <p class="form-err" id="logErr"></p>
+  <div class="detail-actions"><button type="button" id="logCancel" class="chip">Cancel</button></div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
